@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge &amp; Mortar — Get the game</title>
+<meta name="description" content="Merge & Mortar: merge towers, defend the keep. Free on Google Play and the App Store.">
+<style>
+  :root { --bg:#14181f; --card:#1d232d; --text:#e9e4d8; --muted:#a9a394; --accent:#e8b54a; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif; }
+  main { max-width:520px; margin:0 auto; padding:56px 20px; text-align:center; }
+  h1 { color:var(--accent); margin:0; font-size:34px; }
+  p { color:var(--muted); margin:8px 0 32px; }
+  a.btn { display:block; background:var(--card); color:var(--text); text-decoration:none; font-weight:700;
+          font-size:18px; padding:18px; border-radius:14px; margin:14px 0; border:2px solid #2c3440; }
+  a.btn:hover { border-color:var(--accent); }
+  .small { font-size:13px; margin-top:40px; }
+</style>
+<script>
+  // Phone: go straight to its store. Desktop: show both buttons.
+  // utm_source comes from the profile link (?s=instagram etc.), default "bio".
+  (function () {
+    var src = (new URLSearchParams(location.search).get("s") || "bio").replace(/[^a-z0-9_]/gi, "");
+    var play = "https://play.google.com/store/apps/details?id=com.aagames.mergekeep&referrer=utm_source%3D" + src + "%26utm_campaign%3Dv2_link";
+    var ios = "https://apps.apple.com/app/id6824561883";
+    var ua = navigator.userAgent || "";
+    if (/android/i.test(ua)) { location.replace(play); return; }
+    if (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) { location.replace(ios); return; }
+    document.addEventListener("DOMContentLoaded", function () { document.getElementById("play").href = play; });
+  })();
+</script>
+</head>
+<body>
+<main>
+  <h1>Merge &amp; Mortar</h1>
+  <p>Merge towers. Defend the keep. Free to play.</p>
+  <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.aagames.mergekeep">Get it on Google Play</a>
+  <a class="btn" href="https://apps.apple.com/app/id6824561883">Download on the App Store</a>
+  <p class="small"><a href="../support/" style="color:var(--muted)">Support</a> · AA Games</p>
+</main>
+</body>
+</html>
